@@ -30,29 +30,47 @@ The app follows a modular architecture with separate modules for core functional
 
 ## Quick start
 
-1. Install packages:
+### For other devs
+
+If you want to work on this project yourself, clone the repo first:
+
+```bash
+git clone <repo-url>
+cd <repo-folder>
+```
+
+Then install packages and start the app:
+
+```bash
+npm install
+npx serve .
+```
+
+If you already have the project folder, just run:
 
 ```bash
 npm install
 ```
 
-2. Add your NYT API key in [./js/modules/core/config.js](./js/modules/core/config.js):
+Add your NYT API key in 'js/modules/core/config.js':
 
 ```js
 export const API_KEY = 'YOUR_API_KEY_HERE';
 ```
 
-3. Run a local server:
+Run a local server:
 
 ```bash
 npx serve .
 ```
-or use any static server of your choice like Python's `http.server` run within the project folder:
+
+You can also use any static server you like, such as Python's `http.server`:
 
 ```bash
 python3 -m http.server 8000
 ```
-4. Open the local URL shown in your terminal.
+
+Then open the local URL shown in your terminal.
 
 ## Run tests
 
