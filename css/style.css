@@ -1,0 +1,320 @@
+/* ==========================================================================
+   NYT Books Shelf - My Synergy Style (Cozy & Sophisticated)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+    --wood-dark: #2c2118;       
+    --accent-gold: #c5a059;     
+    --brand-brown: #8c5a2b;     
+    --paper-warm: #fcfaf2;      
+    --blur-bg: rgba(255, 255, 255, 0.45); 
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    min-height: 100vh;
+    overflow-y: scroll;
+    background-color: #f9f7f4;
+    background-image: url('../assets/main_bgrnd.jpg'); 
+    background-repeat: repeat-x;
+    background-position: center top;
+    background-size: contain; 
+    background-attachment: fixed;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--wood-dark);
+    position: relative;
+}
+
+body.modal-open {
+    overflow-y: scroll !important;
+    padding-right: 0 !important;
+}
+
+.modal {
+    padding-right: 0 !important;
+}
+
+/* Voile pattern for overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(44, 33, 24, 0.15), rgba(44, 33, 24, 0.15)), 
+                rgba(249, 247, 244, 0.42);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    width: min(80vw, 980px);
+    max-width: 980px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--wood-dark);
+    letter-spacing: -1px;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.page-subtitle-glass {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(44, 33, 24, 0.12);
+}
+
+.card-controls {
+    background: var(--blur-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(44, 33, 24, 0.15);
+    padding: 1.8rem;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 30;
+}
+
+.searchable-dropdown {
+    position: relative;
+}
+
+.searchable-dropdown .dropdown-menu {
+    z-index: 1055;
+}
+
+.form-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #5c4634;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
+.form-control, .form-select, .searchable-dropdown input {
+    border-radius: 50px !important;
+    padding: 10px 20px;
+    border: 2px solid #d4c3b0;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--wood-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-brown);
+    box-shadow: 0 0 0 0.25rem rgba(140, 90, 43, 0.15);
+    background-color: #fff;
+}
+
+#booksGrid .card {
+    border: 3px solid rgba(212, 195, 176, 0.3);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(44, 33, 24, 0.14), 0 24px 42px rgba(44, 33, 24, 0.12);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    background: rgba(252, 250, 242, 0.85); /* 85% transparency while preserving warm card tone */
+    max-width: 230px;
+    width: 100%;
+}
+
+#booksGrid {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+#booksGrid > .col {
+    display: flex;
+    justify-content: center;
+}
+
+#booksGrid .card:hover {
+    transform: translateY(-12px); /* Effect of book popping forward */
+    box-shadow: 0 12px 24px rgba(44, 33, 24, 0.2), 0 30px 52px rgba(44, 33, 24, 0.28);
+}
+
+#booksGrid img {
+    height: 190px;
+    object-fit: contain;
+    padding: 12px;
+    background: #fdf9f0;
+    border-bottom: 2px solid rgba(212, 195, 176, 0.3);
+    transition: transform 0.4s ease;
+}
+
+#booksGrid .card:hover img {
+    transform: scale(1.04);
+}
+
+.book-image-frame,
+.modal-cover-frame {
+    position: relative;
+}
+
+.book-image-spinner,
+.modal-image-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.book-image-frame.is-loaded .book-image-spinner,
+.modal-cover-frame.is-loaded .modal-image-spinner {
+    display: none;
+}
+
+.book-image-frame .card-img-top,
+.modal-cover-frame img {
+    position: relative;
+    z-index: 2;
+    background: #fdf9f0;
+}
+
+.book-image-frame:not(.is-loaded) .card-img-top,
+.modal-cover-frame:not(.is-loaded) img {
+    opacity: 0;
+}
+
+.book-image-frame.is-loaded .card-img-top,
+.modal-cover-frame.is-loaded img {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+#booksGrid .card-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--wood-dark);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+#booksGrid .card-body {
+    padding: 0.85rem;
+}
+
+.modal-content {
+    background-color: var(--paper-warm);
+    border-radius: 22px;
+    border: 1px solid var(--accent-gold);
+    box-shadow: 0 25px 60px rgba(44, 33, 24, 0.3);
+}
+
+.modal-header {
+    padding: 1.6rem 2rem;
+    border-bottom: 1px solid rgba(140, 90, 43, 0.1);
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--wood-dark);
+}
+
+/* Reviews */
+.list-group-item {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(140, 90, 43, 0.1) !important;
+    font-family: 'Merriweather', serif;
+    font-style: italic;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.btn-primary {
+    background-color: var(--brand-brown);
+    border: none;
+    border-radius: 50px;
+    padding: 11px 28px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #734820;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(140, 90, 43, 0.3);
+}
+
+.btn-outline-primary {
+    border-color: var(--brand-brown);
+    color: var(--brand-brown);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-weight: 500;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--brand-brown);
+    border-color: var(--brand-brown);
+    color: #fff;
+}
+
+.pagination .page-link {
+    border: none;
+    border-radius: 10px;
+    margin: 0 4px;
+    color: #6b5a4a;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.6);
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: rgba(140, 90, 43, 0.1);
+    color: var(--brand-brown);
+}
+
+.pagination .active .page-link {
+    background-color: var(--brand-brown);
+    color: white !important;
+}
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+        background-repeat: repeat-y;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+    
+    #booksGrid img {
+        height: 210px;
+    }
+    
+    .card-controls {
+        padding: 1.2rem;
+    }
+}
