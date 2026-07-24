@@ -51,7 +51,7 @@ function showMockReview(title, author, $container) {
     if (!safeAuthor) safeAuthor = 'the author';
 
     var mockSummary = '"' + safeTitle + '" is an outstanding achievement in modern literature. ' +
-        safeAuthor + ' demonstrates exceptional narrative depth and keeps readers engaged from the first page to the last.';
+        safeAuthor + ' demonstrates exceptional depth of the story-telling and keeps readers engaged from the first page to the last.';
 
     var html = '<div class="list-group-item" style="border-left: 4px solid var(--accent-gold) !important;">' +
         '<span class="badge bg-warning text-dark mb-2" style="font-size: 0.75rem;">NYT Archive Copy</span>' +

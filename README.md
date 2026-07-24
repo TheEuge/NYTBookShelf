@@ -24,9 +24,9 @@ If you click a book, you get more details and reviews in a popup modal window.
 
 The app follows a modular architecture with separate modules for core functionality, features, and UI components. The main modules include:
 
-- `js/modules/core/` - Core utilities and configuration.
-- `js/modules/features/` - Feature-specific modules like book fetching and reviews.
-- `js/modules/ui/` - UI components and helpers.
+- `core` - Core utilities and configuration.
+- `features` - Feature-specific modules like book fetching and reviews.
+- `app` - App initialization and orchestration logic.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ The app follows a modular architecture with separate modules for core functional
 npm install
 ```
 
-2. Add your NYT API key in [js/modules/core/config.js](js/modules/core/config.js):
+2. Add your NYT API key in [./js/modules/core/config.js](./js/modules/core/config.js):
 
 ```js
 export const API_KEY = 'YOUR_API_KEY_HERE';
